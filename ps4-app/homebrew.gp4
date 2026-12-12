@@ -18,9 +18,7 @@
     <file targ_path="sce_sys/pic1.png"     orig_path="sce_sys/pic1.png"/>
     <file targ_path="assets/fonts/DejaVuSans.ttf"      orig_path="assets/fonts/DejaVuSans.ttf"/>
     <file targ_path="assets/fonts/DejaVuSans-Bold.ttf" orig_path="assets/fonts/DejaVuSans-Bold.ttf"/>
-    <!-- DejaVu Sans covers English + Arabic (with joining). For nicer Arabic,
-         drop in Amiri/Noto Naskh and add it here; render.c prefers it:
-    <file targ_path="assets/fonts/Amiri-Regular.ttf" orig_path="assets/fonts/Amiri-Regular.ttf"/> -->
+    <!-- English (Latin) fonts only. -->
   </files>
   <rootdir>
     <dir targ_name="sce_sys"/>

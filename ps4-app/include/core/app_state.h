@@ -45,7 +45,6 @@ void app_state_set_tab(AppState *s, Tab tab);
 void app_state_move(AppState *s, NavDir dir);
 
 /* Settings mutators (wrap where enumerated). */
-void app_state_cycle_lang(AppState *s, int delta);
 void app_state_cycle_accent(AppState *s, int delta);
 void app_state_toggle_motion(AppState *s);
 

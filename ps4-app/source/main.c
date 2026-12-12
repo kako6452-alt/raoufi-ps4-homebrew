@@ -26,10 +26,9 @@ static void on_select(AppState *s) {
       break;
     case TAB_SETTINGS:
       switch (s->focus) {
-        case 0: app_state_cycle_lang(s, +1); break;
-        case 1: app_state_cycle_accent(s, +1); break;
-        case 2: app_state_toggle_motion(s); break;
-        case 3: { Lang keep = s->lang; app_state_init(s); s->lang = keep; } break;
+        case 0: app_state_cycle_accent(s, +1); break;
+        case 1: app_state_toggle_motion(s); break;
+        case 2: app_state_init(s); break; /* reset */
         default: break;
       }
       break;

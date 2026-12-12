@@ -17,8 +17,8 @@
       { id: "plugins", icon: "puzzle" }
     ],
     apps: [
-      { id: "retroarch", name: "RetroArch", category: "emulation", author: "Libretro Team", license: "GPL-3.0", homepage: "https://www.retroarch.com/", desc: { en: "Front-end for classic console and arcade emulators.", ar: "واجهة موحّدة لمحاكيات الأجهزة الكلاسيكية." } },
-      { id: "apollo", name: "Apollo Save Tool", category: "tools", author: "bucanero", license: "GPL-3.0", homepage: "https://github.com/bucanero/apollo-ps4", desc: { en: "Back up and restore game saves.", ar: "نسخ واستعادة بيانات حفظ الألعاب." } }
+      { id: "retroarch", name: "RetroArch", category: "emulation", author: "Libretro Team", license: "GPL-3.0", homepage: "https://www.retroarch.com/", desc: { en: "Front-end for classic console and arcade emulators." } },
+      { id: "apollo", name: "Apollo Save Tool", category: "tools", author: "bucanero", license: "GPL-3.0", homepage: "https://github.com/bucanero/apollo-ps4", desc: { en: "Back up and restore game saves." } }
     ]
   };
 

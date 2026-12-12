@@ -1,7 +1,6 @@
 /*
- * languages.js — i18n dictionaries and helpers
- * Languages: English (en), Arabic (ar, RTL).
- * No external dependencies. Works in the PS4 Internet Browser.
+ * languages.js — strings and helpers. English only.
+ * (Arabic and language switching were removed; RTL is no longer used.)
  */
 (function (global) {
   "use strict";
@@ -58,58 +57,6 @@
       hint_select: "Cross / Enter: Select",
       hint_back: "Circle / Esc: Back",
       footer_credit: "Developed by Afghanistan Boy"
-    },
-    ar: {
-      _dir: "rtl",
-      _label: "العربية",
-      app_title: "لوحة RAOUFI PS4 هومبرو",
-      app_short: "RAOUFI هومبرو",
-      nav_dashboard: "اللوحة",
-      nav_library: "المكتبة",
-      nav_firmware: "الإصدار",
-      nav_settings: "الإعدادات",
-      dash_welcome: "مرحبًا",
-      dash_subtitle: "اكتشف وأدِر تطبيقات الهومبرو مفتوحة المصدر.",
-      dash_total_apps: "تطبيقات في المكتبة",
-      dash_categories: "الفئات",
-      dash_firmware: "الإصدار المعروض",
-      dash_browse: "تصفّح المكتبة",
-      dash_disclaimer: "هذه لوحة معلومات واكتشاف فقط. لا تقوم بكسر الحماية أو الاستغلال أو تعديل نظامك، ولا تستضيف أي حمولات.",
-      lib_title: "مكتبة الهومبرو",
-      lib_all: "الكل",
-      lib_search: "ابحث عن تطبيقات",
-      lib_empty: "لا توجد تطبيقات مطابقة للفلتر.",
-      lib_open: "فتح صفحة المشروع",
-      lib_author: "المطور",
-      lib_license: "الرخصة",
-      lib_category: "الفئة",
-      fw_title: "معلومات الإصدار",
-      fw_intro: "اختر رقم إصدار لعرضه. هذا للعلم فقط — لا يتم اكتشاف أو تغيير أي شيء في نظامك.",
-      fw_auto: "مُكتشَف من المتصفح",
-      fw_manual: "اختيار يدوي",
-      fw_selected: "الإصدار المعروض",
-      fw_generation: "الجيل",
-      fw_unknown: "غير متاح من المتصفح",
-      fw_browser: "المتصفح",
-      set_title: "الإعدادات",
-      set_language: "اللغة",
-      set_theme: "لون التمييز",
-      set_motion: "تقليل الحركة",
-      set_offline: "التخزين دون اتصال",
-      set_offline_on: "مُفعّل",
-      set_offline_off: "غير متاح في هذا المتصفح",
-      set_reset: "إعادة ضبط الإعدادات",
-      set_saved: "تم الحفظ",
-      cat_system: "النظام",
-      cat_tools: "الأدوات",
-      cat_emulation: "المحاكاة",
-      cat_games: "الألعاب",
-      cat_media: "الوسائط",
-      cat_plugins: "الإضافات",
-      hint_nav: "لوحة الاتجاهات / الأسهم: تنقّل",
-      hint_select: "X / Enter: اختيار",
-      hint_back: "O / Esc: رجوع",
-      footer_credit: "تطوير Afghanistan Boy"
     }
   };
 
@@ -117,26 +64,17 @@
 
   var I18N = {
     available: function () {
-      return [
-        { code: "en", label: STRINGS.en._label },
-        { code: "ar", label: STRINGS.ar._label }
-      ];
+      return [ { code: "en", label: STRINGS.en._label } ];
     },
     set: function (code) {
       if (STRINGS[code]) { current = code; }
       return current;
     },
     get: function () { return current; },
-    dir: function (code) {
-      var c = code || current;
-      return STRINGS[c] ? STRINGS[c]._dir : "ltr";
-    },
-    t: function (key, code) {
-      var c = code || current;
-      var table = STRINGS[c] || STRINGS.en;
-      if (table[key] != null) { return table[key]; }
-      if (STRINGS.en[key] != null) { return STRINGS.en[key]; }
-      return key;
+    dir: function () { return "ltr"; },
+    t: function (key) {
+      var table = STRINGS.en;
+      return (table[key] != null) ? table[key] : key;
     }
   };
 

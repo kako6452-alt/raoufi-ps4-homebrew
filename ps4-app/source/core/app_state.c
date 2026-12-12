@@ -25,7 +25,7 @@ static int focus_count_for(const AppState *s) {
     case TAB_LIBRARY:  return app_state_visible_apps(s, NULL, 0);
     case TAB_PAYLOADS: return catalog_payload_count();
     case TAB_TOOLS:    return 3;
-    case TAB_SETTINGS: return 4;  /* language / accent / motion / (reset) */
+    case TAB_SETTINGS: return 3;  /* accent / motion / reset (English only) */
     case TAB_SYSTEM:   return 1;
     default:           return 1;
   }
@@ -67,11 +67,6 @@ void app_state_move(AppState *s, NavDir dir) {
   } else {
     s->focus = wrap(s->focus - 1, s->focus_count);
   }
-}
-
-void app_state_cycle_lang(AppState *s, int delta) {
-  if (!s) return;
-  s->lang = (Lang)wrap((int)s->lang + delta, LANG_COUNT);
 }
 
 void app_state_cycle_accent(AppState *s, int delta) {

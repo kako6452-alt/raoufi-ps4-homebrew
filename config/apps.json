@@ -16,10 +16,7 @@
       "author": "Libretro Team",
       "license": "GPL-3.0",
       "homepage": "https://www.retroarch.com/",
-      "desc": {
-        "en": "Front-end for classic console and arcade emulators, with a unified interface and shader support.",
-        "ar": "واجهة موحّدة لمحاكيات الأجهزة الكلاسيكية والآركيد مع دعم الشيدر."
-      }
+      "desc": { "en": "Front-end for classic console and arcade emulators, with a unified interface and shader support." }
     },
     {
       "id": "ps4xplore",
@@ -28,10 +25,7 @@
       "author": "LightningMods",
       "license": "MIT",
       "homepage": "https://github.com/LightningMods/PS4-Xplorer",
-      "desc": {
-        "en": "File manager for browsing, copying, and organizing files on the system.",
-        "ar": "مدير ملفات لتصفّح الملفات ونسخها وتنظيمها على النظام."
-      }
+      "desc": { "en": "File manager for browsing, copying, and organizing files on the system." }
     },
     {
       "id": "apollo",
@@ -40,10 +34,7 @@
       "author": "bucanero",
       "license": "GPL-3.0",
       "homepage": "https://github.com/bucanero/apollo-ps4",
-      "desc": {
-        "en": "Manage, back up, and restore game save data with community cheat patches.",
-        "ar": "إدارة ونسخ واستعادة بيانات حفظ الألعاب مع تصحيحات الغش المجتمعية."
-      }
+      "desc": { "en": "Manage, back up, and restore game save data with community cheat patches." }
     },
     {
       "id": "ftps4",
@@ -52,10 +43,7 @@
       "author": "xvortex",
       "license": "MIT",
       "homepage": "https://github.com/xvortex/ps4-ftp-vtx",
-      "desc": {
-        "en": "Lightweight FTP server for transferring files between the console and a computer.",
-        "ar": "خادم FTP خفيف لنقل الملفات بين الجهاز والحاسوب."
-      }
+      "desc": { "en": "Lightweight FTP server for transferring files between the console and a computer." }
     },
     {
       "id": "itemzflow",
@@ -64,10 +52,7 @@
       "author": "LightningMods",
       "license": "GPL-3.0",
       "homepage": "https://github.com/LightningMods/Itemzflow",
-      "desc": {
-        "en": "Homebrew game and app launcher with a cover-flow style library interface.",
-        "ar": "مشغّل ألعاب وتطبيقات هومبرو بواجهة مكتبة بأسلوب كفر-فلو."
-      }
+      "desc": { "en": "Homebrew game and app launcher with a cover-flow style library interface." }
     },
     {
       "id": "debugsettings",
@@ -76,10 +61,7 @@
       "author": "Community",
       "license": "Open Source",
       "homepage": "https://github.com/GoldHEN/GoldHEN",
-      "desc": {
-        "en": "Enables the hidden Debug Settings menu for developer and diagnostic options.",
-        "ar": "يُفعّل قائمة إعدادات التصحيح المخفية لخيارات المطوّرين والتشخيص."
-      }
+      "desc": { "en": "Enables the hidden Debug Settings menu for developer and diagnostic options." }
     },
     {
       "id": "vsh",
@@ -88,10 +70,7 @@
       "author": "Community",
       "license": "Open Source",
       "homepage": "https://github.com/GoldHEN/GoldHEN_Plugins_Repository",
-      "desc": {
-        "en": "On-screen overlay menu for quick system shortcuts and toggles.",
-        "ar": "قائمة تراكب على الشاشة لاختصارات النظام السريعة."
-      }
+      "desc": { "en": "On-screen overlay menu for quick system shortcuts and toggles." }
     },
     {
       "id": "vlc",
@@ -100,10 +79,7 @@
       "author": "Community",
       "license": "GPL-2.0",
       "homepage": "https://www.videolan.org/vlc/",
-      "desc": {
-        "en": "Play local and network video and audio in a wide range of formats.",
-        "ar": "تشغيل الفيديو والصوت المحلي والشبكي بصيغ متعددة."
-      }
+      "desc": { "en": "Play local and network video and audio in a wide range of formats." }
     },
     {
       "id": "mono",
@@ -112,10 +88,7 @@
       "author": "Community",
       "license": "Open Source",
       "homepage": "https://github.com/bucanero/ps4-homebrew",
-      "desc": {
-        "en": "Community index of open-source homebrew projects and their official sources.",
-        "ar": "فهرس مجتمعي لمشاريع الهومبرو مفتوحة المصدر ومصادرها الرسمية."
-      }
+      "desc": { "en": "Community index of open-source homebrew projects and their official sources." }
     },
     {
       "id": "doom",
@@ -124,10 +97,7 @@
       "author": "PrBoom Team",
       "license": "GPL-2.0",
       "homepage": "https://prboom.sourceforge.net/",
-      "desc": {
-        "en": "Open-source port of the classic DOOM engine for homebrew play.",
-        "ar": "منفذ مفتوح المصدر لمحرّك DOOM الكلاسيكي لتشغيل الهومبرو."
-      }
+      "desc": { "en": "Open-source port of the classic DOOM engine for homebrew play." }
     }
   ]
 }

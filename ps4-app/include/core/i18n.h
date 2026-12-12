@@ -1,11 +1,12 @@
 /*
- * i18n.h — portable localization for RAOUFI PS4 (EN / FA / SV).
- * Platform-independent: no PS4 SDK or SDL dependency. Unit-tested on host.
+ * i18n.h — string table for RAOUFI PS4. English only.
+ * (Kept as a small table so sections stay data-driven; language switching and
+ * RTL/Arabic support were removed.)
  */
 #ifndef RAOUFI_I18N_H
 #define RAOUFI_I18N_H
 
-typedef enum { LANG_EN = 0, LANG_AR = 1, LANG_COUNT = 2 } Lang;
+typedef enum { LANG_EN = 0, LANG_COUNT = 1 } Lang;
 
 typedef enum {
   S_APP_TITLE = 0,
@@ -23,14 +24,7 @@ typedef enum {
   STR_COUNT
 } StrId;
 
-/* Returns the localized string for key/lang. Never returns NULL
-   (falls back to English, then to the key name). */
+/* Localized string for key/lang (lang is always English). Never NULL. */
 const char *i18n(StrId key, Lang lang);
-
-/* Short language label ("English", "العربية"). */
-const char *i18n_lang_label(Lang lang);
-
-/* 1 if the language is right-to-left (Arabic), else 0. */
-int i18n_is_rtl(Lang lang);
 
 #endif

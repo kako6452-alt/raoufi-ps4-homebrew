@@ -324,12 +324,6 @@
   }
 
   function viewSettings() {
-    var langs = global.I18N.available();
-    var langOpts = "";
-    for (var i = 0; i < langs.length; i++) {
-      langOpts += '<option value="' + esc(langs[i].code) + '"' +
-        (langs[i].code === state.lang ? " selected" : "") + ">" + esc(langs[i].label) + "</option>";
-    }
     var accentBtns = "";
     for (var key in ACCENTS) {
       if (ACCENTS.hasOwnProperty(key)) {
@@ -341,10 +335,6 @@
     return '' +
       '<h2 class="view-title">' + esc(t("set_title")) + '</h2>' +
       '<div class="settings">' +
-        '<label class="field">' +
-          '<span>' + esc(t("set_language")) + '</span>' +
-          '<select id="lang-select" class="focusable">' + langOpts + '</select>' +
-        '</label>' +
         '<div class="field">' +
           '<span>' + esc(t("set_theme")) + '</span>' +
           '<div class="swatches">' + accentBtns + '</div>' +
@@ -367,17 +357,6 @@
   }
 
   function bindSettings() {
-    var lang = $("#lang-select");
-    if (lang) {
-      lang.addEventListener("change", function () {
-        state.lang = global.I18N.set(this.value);
-        saveSettings();
-        applyChrome();
-        render();
-        global.Controller.focusFirst($("#view"));
-        flashSaved();
-      });
-    }
     var sw = $("#view").querySelectorAll(".swatch");
     for (var i = 0; i < sw.length; i++) {
       sw[i].addEventListener("click", function () {

@@ -28,7 +28,7 @@ LD        := ld.lld
 CDIR      := $(OO_PS4_TOOLCHAIN)
 CFLAGS    := -cc1 -triple x86_64-scei-ps4-elf -munwind-tables -std=c11 \
              -fcolor-diagnostics -I$(CDIR)/include -I$(CDIR)/include/c++/v1 \
-             -I$(CDIR)/include/freetype2 -Iinclude -O2
+             -I$(CDIR)/include/SDL2 -Iinclude -O2
 # When using the clang driver instead of -cc1, the typical flags are:
 #   -target x86_64-pc-freebsd-elf -fPIC -funwind-tables -I$(CDIR)/include ...
 # Both styles exist in the wild; adjust to match your toolchain docs.
@@ -37,16 +37,15 @@ LINK_FLAGS := -m elf_x86_64 -pie --script $(CDIR)/link.x \
               --eh-frame-hdr -L$(CDIR)/lib \
               $(CDIR)/lib/crt1.o
 
-# Libraries. The exact set depends on your portlib build. Text rendering uses
-# SDL2 (window/renderer) + HarfBuzz (shaping) + FreeType (glyph raster).
-# SDL2_ttf is NOT used any more.
-LIBS := -lSDL2 -lharfbuzz -lfreetype -lpng16 -lz -lbz2 \
+# Libraries. The exact set depends on your portlib build. English-only text
+# rendering uses SDL2 + SDL2_ttf (which pulls in FreeType). No HarfBuzz.
+LIBS := -lSDL2 -lSDL2_ttf -lfreetype -lpng16 -lz \
         -lSceVideoOut -lScePad -lSceAudioOut -lSceUserService \
         -lSceSystemService -lSceSysmodule \
         -lkernel -lSceLibcInternal -lc
 
 # ---- Sources ----
-SRCS := source/main.c source/render.c source/input.c source/textshape.c \
+SRCS := source/main.c source/render.c source/input.c \
         source/core/i18n.c source/core/catalog.c source/core/app_state.c
 OBJS := $(SRCS:.c=.o)
 
