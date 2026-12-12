@@ -1,4 +1,20 @@
-# RAOUFI PS4 HOMEBREW DASHBOARD
+# RAOUFI PS4 HOMEBREW
+
+This repository contains **two** RAOUFI projects:
+
+| Part | Folder | What it is |
+|---|---|---|
+| **Website dashboard** | repo root (`index.html`, `css/`, `js/`, `config/`, `assets/`) | The browser dashboard, served by GitHub Pages. Kept at the repo root so the live Pages URL keeps working. |
+| **Native PS4 app** | [`ps4-app/`](ps4-app/) | A native SDL2 homebrew application that builds into an installable `.pkg` with the OpenOrbis toolchain. See [`ps4-app/README.md`](ps4-app/README.md). |
+| Documentation | [`docs/`](docs/) | Build and structure notes. |
+
+Both are **information & discovery** tools only — no jailbreak, exploit, or payload
+execution. The native app's build/test status (including what is **not** yet built
+or verified) is documented honestly in `ps4-app/README.md`.
+
+---
+
+## Website dashboard
 
 A clean, PlayStation-inspired **application discovery and management dashboard** for
 open-source PS4 homebrew. It runs in the PS4 Internet Browser, on desktops, and on
