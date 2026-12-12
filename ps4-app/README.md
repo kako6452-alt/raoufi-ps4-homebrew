@@ -48,6 +48,17 @@ https://github.com/PacBrew/pacbrew-packages (Docker: `xfangfang/pacbrew`).
 
 ## Build
 
+**Easiest (Docker/PacBrew)** — one command, from the repo root:
+
+```bash
+bash ps4-app/scripts/docker-build.sh     # pulls PacBrew, builds, writes .pkg here
+```
+
+See [`docs/BUILD-PKG.md`](../docs/BUILD-PKG.md) for the manual steps and
+troubleshooting.
+
+**Native toolchain (if already installed):**
+
 ```bash
 export OO_PS4_TOOLCHAIN=/opt/OpenOrbis/PS4Toolchain
 cd ps4-app
