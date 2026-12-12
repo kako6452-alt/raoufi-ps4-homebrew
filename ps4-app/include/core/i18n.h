@@ -5,7 +5,7 @@
 #ifndef RAOUFI_I18N_H
 #define RAOUFI_I18N_H
 
-typedef enum { LANG_EN = 0, LANG_FA = 1, LANG_SV = 2, LANG_COUNT = 3 } Lang;
+typedef enum { LANG_EN = 0, LANG_AR = 1, LANG_COUNT = 2 } Lang;
 
 typedef enum {
   S_APP_TITLE = 0,
@@ -27,10 +27,10 @@ typedef enum {
    (falls back to English, then to the key name). */
 const char *i18n(StrId key, Lang lang);
 
-/* Short language label ("English", "فارسی", "Svenska"). */
+/* Short language label ("English", "العربية"). */
 const char *i18n_lang_label(Lang lang);
 
-/* 1 if the language is right-to-left (Persian), else 0. */
+/* 1 if the language is right-to-left (Arabic), else 0. */
 int i18n_is_rtl(Lang lang);
 
 #endif

@@ -14,6 +14,9 @@ typedef uint32_t Uint32;
 #define SDL_WINDOW_SHOWN 4u
 #define SDL_RENDERER_ACCELERATED 2u
 #define SDL_RENDERER_PRESENTVSYNC 4u
+#define SDL_TEXTUREACCESS_STATIC 0
+#define SDL_BLENDMODE_BLEND 1
+#define SDL_PIXELFORMAT_RGBA32 376840196u
 
 typedef enum {
   SDL_QUIT = 0x100, SDL_KEYDOWN = 0x300,
@@ -71,6 +74,10 @@ void SDL_RenderClear(SDL_Renderer*);
 void SDL_RenderPresent(SDL_Renderer*);
 void SDL_RenderCopy(SDL_Renderer*, SDL_Texture*, const SDL_Rect*, const SDL_Rect*);
 SDL_Texture *SDL_CreateTextureFromSurface(SDL_Renderer*, SDL_Surface*);
+SDL_Texture *SDL_CreateTexture(SDL_Renderer*, Uint32, int, int, int);
+void SDL_UpdateTexture(SDL_Texture*, const SDL_Rect*, const void*, int);
+void SDL_SetTextureBlendMode(SDL_Texture*, int);
+void SDL_SetRenderDrawBlendMode(SDL_Renderer*, int);
 void SDL_FreeSurface(SDL_Surface*);
 void SDL_DestroyTexture(SDL_Texture*);
 int  SDL_NumJoysticks(void);

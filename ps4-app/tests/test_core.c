@@ -20,10 +20,10 @@ static void test_i18n(void) {
       if (!s || !s[0]) { printf("  missing key %d lang %d\n", k, l); fails++; }
       checks++;
     }
-  CHECK(i18n_is_rtl(LANG_FA) == 1, "FA must be RTL");
+  CHECK(i18n_is_rtl(LANG_AR) == 1, "AR must be RTL");
   CHECK(i18n_is_rtl(LANG_EN) == 0, "EN must be LTR");
-  CHECK(i18n_is_rtl(LANG_SV) == 0, "SV must be LTR");
-  CHECK(strcmp(i18n(S_TAB_SETTINGS, LANG_FA), "تنظیمات") == 0, "FA settings label");
+  CHECK(LANG_COUNT == 2, "only two languages (EN, AR)");
+  CHECK(strcmp(i18n(S_TAB_SETTINGS, LANG_AR), "الإعدادات") == 0, "AR settings label");
 }
 
 static void test_catalog(void) {
@@ -100,7 +100,7 @@ static void test_state(void) {
   /* Settings cyclers wrap. */
   app_state_init(&s);
   app_state_cycle_lang(&s, -1);
-  CHECK(s.lang == LANG_SV, "lang cycles backward with wrap");
+  CHECK(s.lang == LANG_AR, "lang cycles backward with wrap (EN -> AR)");
   app_state_cycle_accent(&s, +1);
   CHECK(s.accent == ACCENT_PURPLE, "accent advances");
   app_state_toggle_motion(&s);

@@ -33,7 +33,7 @@ Developed by **Afghanistan Boy**.
 - Full controller navigation (D-Pad / left stick / Cross / Circle) plus keyboard
 - Firmware **information display** with manual selection and optional user-agent read
 - Homebrew **library** with categories, search, descriptions, icons and author/license
-- Three languages: **English**, **Persian (فارسی, RTL)** and **Swedish**
+- Two languages: **English** and **Arabic (العربية, RTL)**
 - **Offline caching** via a service worker (where the browser supports it)
 - Settings: language, accent color, reduced-motion, reset — saved in the browser
 

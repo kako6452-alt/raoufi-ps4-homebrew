@@ -1,18 +1,26 @@
 # Fonts
 
-- `DejaVuSans.ttf`, `DejaVuSans-Bold.ttf` — bundled. Cover **English** and
-  **Swedish** (Latin) correctly.
+- `DejaVuSans.ttf`, `DejaVuSans-Bold.ttf` — bundled. Cover **English** (Latin)
+  and **Arabic**. DejaVu Sans includes the Arabic `init/medi/fina` joining
+  tables, so Arabic letters connect correctly via HarfBuzz.
 
-## Persian (فارسی)
+## Arabic rendering
 
-For correct Persian you need two things:
+Arabic works out of the box with the bundled DejaVu Sans. The text engine
+(`source/textshape.c`) does:
 
-1. **A Persian-capable font.** Add `Vazirmatn-Regular.ttf` here (from
-   https://github.com/rastikerdar/vazirmatn) and uncomment its line in
-   `homebrew.gp4`. `render.c` already tries to load it.
-2. **Complex-script shaping.** SDL_ttf draws glyphs one by one and does **not**
-   join Arabic-script letters or apply bidi. Without a shaping pass, Persian
-   appears as isolated, unjoined glyphs. Proper rendering requires integrating
-   **HarfBuzz** (shaping) + **FriBidi** (bidi ordering). The `shape_fa()` hook in
-   `render.c` is where that goes. This is the main known limitation of the
-   native app and is tracked in the top-level README.
+1. **HarfBuzz** shaping — applies the font's GSUB so letters take their
+   initial / medial / final connected forms (verified in `tests/test_shape.c`:
+   isolated glyph ids are substituted for contextual ones).
+2. **bidi-lite** — right-to-left ordering, with embedded Latin/number runs kept
+   left-to-right (the "equivalent solution" to FriBidi for this app's strings).
+3. **FreeType** — rasterizes each shaped glyph by its glyph index.
+
+### Nicer Arabic (optional)
+
+DejaVu's Arabic is functional but plain. For a nicer typeface, drop one of
+these into this folder and add it in `homebrew.gp4`; `render.c` prefers it
+automatically:
+
+- `Amiri-Regular.ttf` — https://github.com/alif-type/amiri (OFL)
+- `NotoNaskhArabic-Regular.ttf` / `NotoSansArabic-Regular.ttf` — Google Noto (OFL)

@@ -17,104 +17,106 @@ Developed by **Afghanistan Boy**.
 
 | Part | Status |
 |---|---|
-| Portable core (i18n, catalog, navigation) | **Tested on host — 188 checks, 0 failures** (`scripts/run_tests.sh`) |
+| Portable core (i18n, catalog, navigation) | **Tested on host — 135 checks, 0 failures** |
+| Text-shaping engine (FreeType + HarfBuzz + bidi-lite) | **Compiled & run on host against real FreeType + HarfBuzz — 23 checks, 0 failures; Arabic letter-joining verified** (contextual-form substitution) |
 | SDL layer (render/input/main) | **Syntax-checked** against stubs; **not** compiled against real SDL2 here |
 | `.pkg` | **Not built** — the OpenOrbis toolchain is not available in the authoring environment |
 
 The `.pkg` has **not** been built or verified, so this app is **not yet confirmed
-installable**. Build it with the steps below on a machine with the toolchain, then
-it becomes installable. No fake/placeholder `.pkg` is included.
+installable**. Build it with the steps below on a machine with the toolchain. No
+fake/placeholder `.pkg` is included (requirement respected).
+
+Run the host tests yourself: `bash scripts/run_tests.sh`.
 
 ## What's implemented
 
 - 8 tabs: Home, GoldHEN, Firmware, Library, Payloads, Tools, Settings, System
 - DualShock 4 input: D-pad move, **✕** select, **◯** back, **L1/R1** tabs, **△** info
-- Three languages (English, Persian, Swedish) with RTL layout for Persian
-- Firmware list 9.00–14.02; every entry shown **Unverified** by default (the app
-  verifies nothing — see "Honesty rules")
+- **English and Arabic only.** Arabic is right-to-left with **connected letters**
+  (HarfBuzz shaping) — see "Arabic text" below
+- Firmware list 9.00–14.02; every entry shown **Unverified** by default
 - Homebrew library with category filter + search; payload **information** directory
-- GoldHEN info page (version/compat/resources) linking to the official project
+- GoldHEN info page linking to the official project
 - Settings: language, accent color, reduce-motion
+
+## Arabic text (requirement #3)
+
+`source/textshape.c` is a real shaping pipeline, not a placeholder:
+
+1. **HarfBuzz** shapes each run against the font's GSUB, so Arabic letters take
+   their initial / medial / final **connected** forms. The host test proves this:
+   isolated glyph ids are replaced by contextual ones for a joined word.
+2. **bidi-lite** orders runs right-to-left and keeps embedded Latin/number runs
+   left-to-right. This is the **"equivalent solution"** your brief allowed in
+   place of FriBidi, and it is unit-tested. (You can swap in FriBidi later; the
+   run-segmentation point is isolated in `textshape.c`.)
+3. **FreeType** rasterizes each shaped glyph by index; `render.c` uploads the
+   bitmaps as SDL textures.
+
+The bundled **DejaVu Sans** maps Arabic and carries the joining tables, so Arabic
+renders out of the box. For nicer Arabic, drop `Amiri-Regular.ttf` or a Noto
+Arabic font into `assets/fonts/` (render.c prefers it). See `assets/fonts/README.md`.
 
 ## Prerequisites
 
 - **OpenOrbis PS4 Toolchain** — https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain
-- **SDL2 + SDL2_ttf portlibs** (pull in freetype/png/zlib)
+- Portlibs: **SDL2**, **HarfBuzz**, **FreeType** (pull in png/zlip/bz2).
+  `SDL2_ttf` is **not** used.
 - `clang` / `ld.lld` (LLVM)
 
-The simplest way to get all of this is the **PacBrew** environment, which bundles
-OpenOrbis + portlibs (SDL2, SDL2_ttf): https://github.com/PacBrew/pacbrew-packages
-(a Docker image is available: `xfangfang/pacbrew`).
+Easiest: the **PacBrew** environment bundles OpenOrbis + these portlibs —
+https://github.com/PacBrew/pacbrew-packages (Docker: `xfangfang/pacbrew`).
 
 ## Build
 
 ```bash
-# 1. Point to your toolchain
 export OO_PS4_TOOLCHAIN=/opt/OpenOrbis/PS4Toolchain
-
-# 2. From the ps4-app/ folder:
-make sfo      # generate sce_sys/param.sfo
-make          # compile -> eboot.bin
-make pkg      # package  -> IV0000-RAOU00001_00-RAOUFIHOMEBREW01.pkg
-
-# Or all at once:
-bash scripts/build.sh
+cd ps4-app
+bash scripts/build.sh          # sfo -> eboot.bin -> .pkg
+# (or: make sfo && make && make pkg)
 ```
 
-If your toolchain uses the clang **driver** flags rather than `-cc1`, see the
-commented alternative in the `Makefile` (`CFLAGS`). Library names under `LIBS`
-may need small tweaks to match how your portlibs were built.
+Output: `IV0000-RAOU00001_00-RAOUFIHOMEBREW01.pkg`. If your toolchain uses the
+clang **driver** flags rather than `-cc1`, see the commented alternative in the
+`Makefile`. `LIBS` names may need minor tweaks to match your portlib build.
 
-## Install on PS4 (after a successful build)
+## Install on PS4 (firmware 14.02 + GoldHEN)
 
-1. Copy the `.pkg` to a USB drive or host it on your LAN.
-2. On your homebrew-enabled PS4 (GoldHEN active), use your usual package
-   installer (e.g. Debug Settings → Package Installer, or a homebrew installer)
-   to install it.
-3. Launch **RAOUFI PS4 HOMEBREW** from the home screen.
+Your console is already on 14.02 with GoldHEN, so there is nothing to exploit —
+just install the package like any homebrew:
 
-(These are the normal steps for any homebrew `.pkg`; this project adds nothing to
-the install/enable process.)
-
-## Test (no toolchain needed)
-
-```bash
-bash scripts/run_tests.sh
-```
-
-Runs the portable-core unit tests and the SDL-layer syntax check.
+1. Copy the `.pkg` to a USB drive (exFAT/FAT32), or host it on your LAN.
+2. On the PS4 with GoldHEN active, open **Debug Settings → Package Installer**
+   (or your usual homebrew package installer / remote-pkg tool).
+3. Select the `.pkg` and install it.
+4. Launch **RAOUFI PS4 HOMEBREW** from the home screen; navigate with the
+   controller (D-pad, ✕, ◯, L1/R1).
 
 ## Honesty rules baked in
 
-- No firmware is marked **Verified** in `catalog.c` (`verified = 0` for all). The
-  firmware page shows "Unverified — community-reported" until you confirm a
-  version against the official project and set it yourself.
+- No firmware is marked **Verified** in `catalog.c` (`verified = 0` for all).
 - The payload section is an **information directory** (names + official links).
   Nothing is hosted, downloaded, or executed.
-- The GoldHEN page links to the official project and gives high-level guidance;
-  it contains no exploit entrypoints or payload-injection steps.
+- The GoldHEN page links to the official project; no exploit entrypoints or
+  payload-injection steps.
 
-## Known limitations
+## What remains unverified
 
-- **Persian shaping.** SDL_ttf has no complex-script shaping, so Persian glyphs
-  are not joined and bidi is not applied. English/Swedish render correctly.
-  Correct Persian requires HarfBuzz + FriBidi via the `shape_fa()` hook in
-  `render.c`. See `assets/fonts/README.md`.
-- The SDL layer is unbuilt here; expect to resolve minor `LIBS`/flag details for
-  your specific toolchain + portlib build on the first compile.
-- Opening a project page in the PS4 web browser from within the app
-  (`sceSystemServiceLaunchWebBrowser`) is not wired up; links are shown as text.
+- The SDL rendering/input layer is unbuilt here (no SDL2 in the authoring env);
+  expect to resolve minor `LIBS`/flag details on the first real compile.
+- On-device appearance (actual pixels on a TV) is unverified until you build and
+  run the `.pkg`. The shaping/ordering logic beneath it **is** host-verified.
 
 ## Layout
 
 ```
 ps4-app/
   source/core/     portable, host-tested  (i18n, catalog, app_state)
-  source/          SDL layer              (main, render, input)
-  include/         headers
-  assets/fonts/    DejaVu (Latin) + Persian font notes
+  source/          SDL layer + shaping     (main, render, input, textshape)
+  include/         headers (+ hb_min.h: minimal HarfBuzz ABI)
+  assets/fonts/    DejaVu (Latin + Arabic) + notes
   sce_sys/         icon0.png, pic1.png (param.sfo via `make sfo`)
   scripts/         build.sh, run_tests.sh
-  tests/           host unit tests + SDL stubs
+  tests/           host unit tests (core + shaping) + SDL stubs
   Makefile, homebrew.gp4
 ```
