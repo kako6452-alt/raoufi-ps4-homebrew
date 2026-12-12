@@ -1,0 +1,46 @@
+/* responsive.css — layout adjustments for PS4 browser (1920x1080 overscan),
+   tablets, and phones (iPhone/Android). */
+
+/* PS4 browser renders at a large viewport; keep comfortable reading sizes
+   and allow for TV overscan with safe padding. */
+@media (min-width: 1280px) {
+  html { font-size: 19px; }
+  .view { padding: 36px 48px; }
+}
+
+/* Tablets and small laptops */
+@media (max-width: 1024px) {
+  .stat-row, .cat-grid { grid-template-columns: repeat(2, 1fr); }
+  .hints .hint:nth-child(1) { display: none; }
+}
+
+/* Phones */
+@media (max-width: 720px) {
+  html { font-size: 17px; }
+  .topbar { padding: 12px 16px; }
+  .hints { display: none; }
+  .layout { flex-direction: column; }
+  .nav {
+    width: 100%; flex-direction: row; overflow-x: auto; gap: 8px;
+    padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--line);
+  }
+  html[dir="rtl"] .nav { border-left: 0; }
+  .nav-item { flex: 0 0 auto; padding: 10px 14px; font-size: .95rem; }
+  .nav-item.active { box-shadow: inset 0 -2px 0 var(--accent); }
+  .view { padding: 20px 16px; }
+  .hero h1 { font-size: 1.8rem; }
+  .stat-row { grid-template-columns: 1fr; }
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+  .app-grid { grid-template-columns: 1fr; }
+  .app-card { flex-direction: column; }
+  .fw-big { font-size: 2.6rem; }
+}
+
+@media (max-width: 420px) {
+  .cat-grid { grid-template-columns: 1fr; }
+}
+
+/* Safe-area padding for notched phones */
+@supports (padding: max(0px)) {
+  .topbar { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+}

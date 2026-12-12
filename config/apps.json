@@ -1,0 +1,143 @@
+{
+  "note": "Catalog metadata only. This dashboard displays information about publicly documented homebrew projects and links to their official pages. It does not host, bundle, download, or execute any binaries or payloads.",
+  "categories": [
+    { "id": "system",    "icon": "gear" },
+    { "id": "tools",     "icon": "wrench" },
+    { "id": "emulation", "icon": "chip" },
+    { "id": "games",     "icon": "gamepad" },
+    { "id": "media",     "icon": "film" },
+    { "id": "plugins",   "icon": "puzzle" }
+  ],
+  "apps": [
+    {
+      "id": "retroarch",
+      "name": "RetroArch",
+      "category": "emulation",
+      "author": "Libretro Team",
+      "license": "GPL-3.0",
+      "homepage": "https://www.retroarch.com/",
+      "desc": {
+        "en": "Front-end for classic console and arcade emulators, with a unified interface and shader support.",
+        "fa": "رابط کاربری یکپارچه برای شبیه‌سازهای کنسول‌ها و آرکید کلاسیک، همراه با پشتیبانی از شیدر.",
+        "sv": "Gränssnitt för klassiska konsol- och arkademulatorer, med enhetligt gränssnitt och shader-stöd."
+      }
+    },
+    {
+      "id": "ps4xplore",
+      "name": "PS4 Xplore",
+      "category": "tools",
+      "author": "LightningMods",
+      "license": "MIT",
+      "homepage": "https://github.com/LightningMods/PS4-Xplorer",
+      "desc": {
+        "en": "File manager for browsing, copying, and organizing files on the system.",
+        "fa": "مدیر فایل برای مرور، کپی و سازماندهی فایل‌ها روی سیستم.",
+        "sv": "Filhanterare för att bläddra, kopiera och organisera filer på systemet."
+      }
+    },
+    {
+      "id": "apollo",
+      "name": "Apollo Save Tool",
+      "category": "tools",
+      "author": "bucanero",
+      "license": "GPL-3.0",
+      "homepage": "https://github.com/bucanero/apollo-ps4",
+      "desc": {
+        "en": "Manage, back up, and restore game save data with community cheat patches.",
+        "fa": "مدیریت، پشتیبان‌گیری و بازیابی داده‌های ذخیره بازی به همراه وصله‌های تقلب انجمن.",
+        "sv": "Hantera, säkerhetskopiera och återställ spelsparningar med community-patchar."
+      }
+    },
+    {
+      "id": "ftps4",
+      "name": "FTPS4 Server",
+      "category": "tools",
+      "author": "xvortex",
+      "license": "MIT",
+      "homepage": "https://github.com/xvortex/ps4-ftp-vtx",
+      "desc": {
+        "en": "Lightweight FTP server for transferring files between the console and a computer.",
+        "fa": "سرور FTP سبک برای انتقال فایل بین کنسول و رایانه.",
+        "sv": "Lätt FTP-server för att överföra filer mellan konsolen och en dator."
+      }
+    },
+    {
+      "id": "itemzflow",
+      "name": "Itemzflow",
+      "category": "games",
+      "author": "LightningMods",
+      "license": "GPL-3.0",
+      "homepage": "https://github.com/LightningMods/Itemzflow",
+      "desc": {
+        "en": "Homebrew game and app launcher with a cover-flow style library interface.",
+        "fa": "راه‌انداز بازی و اپلیکیشن هوم‌برو با رابط کتابخانه به سبک کاور-فلو.",
+        "sv": "Launcher för homebrew-spel och appar med ett cover-flow-bibliotek."
+      }
+    },
+    {
+      "id": "debugsettings",
+      "name": "Debug Settings",
+      "category": "system",
+      "author": "Community",
+      "license": "Open Source",
+      "homepage": "https://github.com/OfficialAhmed/GoldHEN-Cheats",
+      "desc": {
+        "en": "Enables the hidden Debug Settings menu for developer and diagnostic options.",
+        "fa": "منوی مخفی تنظیمات دیباگ را برای گزینه‌های توسعه و عیب‌یابی فعال می‌کند.",
+        "sv": "Aktiverar den dolda Debug Settings-menyn för utvecklar- och diagnostikval."
+      }
+    },
+    {
+      "id": "vsh",
+      "name": "VSH Menu",
+      "category": "plugins",
+      "author": "Community",
+      "license": "Open Source",
+      "homepage": "https://github.com/GoldHEN/GoldHEN_Plugins_Repository",
+      "desc": {
+        "en": "On-screen overlay menu for quick system shortcuts and toggles.",
+        "fa": "منوی روکش روی صفحه برای میان‌برها و کلیدهای سریع سیستم.",
+        "sv": "Överlagringsmeny på skärmen för snabba systemgenvägar och reglage."
+      }
+    },
+    {
+      "id": "vlc",
+      "name": "Media Player (VLC-style)",
+      "category": "media",
+      "author": "Community",
+      "license": "GPL-2.0",
+      "homepage": "https://www.videolan.org/vlc/",
+      "desc": {
+        "en": "Play local and network video and audio in a wide range of formats.",
+        "fa": "پخش ویدیو و صدای محلی و شبکه در طیف گسترده‌ای از فرمت‌ها.",
+        "sv": "Spela upp lokal video och ljud samt nätverksströmmar i många format."
+      }
+    },
+    {
+      "id": "mono",
+      "name": "mono2 / Homebrew Store",
+      "category": "system",
+      "author": "Community",
+      "license": "Open Source",
+      "homepage": "https://github.com/bucanero/ps4-homebrew",
+      "desc": {
+        "en": "Community index of open-source homebrew projects and their official sources.",
+        "fa": "فهرست انجمنی پروژه‌های هوم‌برو متن‌باز و منابع رسمی آن‌ها.",
+        "sv": "Community-index över homebrew-projekt med öppen källkod och deras källor."
+      }
+    },
+    {
+      "id": "doom",
+      "name": "PrBoom (DOOM)",
+      "category": "games",
+      "author": "PrBoom Team",
+      "license": "GPL-2.0",
+      "homepage": "https://prboom.sourceforge.net/",
+      "desc": {
+        "en": "Open-source port of the classic DOOM engine for homebrew play.",
+        "fa": "پورت متن‌باز موتور کلاسیک DOOM برای اجرای هوم‌برو.",
+        "sv": "Öppen källkodsport av den klassiska DOOM-motorn för homebrew."
+      }
+    }
+  ]
+}

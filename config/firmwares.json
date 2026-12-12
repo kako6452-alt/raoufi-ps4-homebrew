@@ -1,0 +1,32 @@
+{
+  "note": "Informational firmware list only. This dashboard does not detect, exploit, or modify system software. Entries describe firmware numbers for display purposes.",
+  "firmwares": [
+    { "version": "5.05",  "generation": "Gen 1" },
+    { "version": "6.72",  "generation": "Gen 2" },
+    { "version": "7.02",  "generation": "Gen 2" },
+    { "version": "7.50",  "generation": "Gen 2" },
+    { "version": "7.55",  "generation": "Gen 2" },
+    { "version": "8.00",  "generation": "Gen 3" },
+    { "version": "8.03",  "generation": "Gen 3" },
+    { "version": "8.50",  "generation": "Gen 3" },
+    { "version": "9.00",  "generation": "Gen 3" },
+    { "version": "9.03",  "generation": "Gen 3" },
+    { "version": "9.50",  "generation": "Gen 3" },
+    { "version": "10.00", "generation": "Gen 4" },
+    { "version": "10.01", "generation": "Gen 4" },
+    { "version": "10.50", "generation": "Gen 4" },
+    { "version": "10.70", "generation": "Gen 4" },
+    { "version": "11.00", "generation": "Gen 4" },
+    { "version": "11.02", "generation": "Gen 4" },
+    { "version": "11.50", "generation": "Gen 5" },
+    { "version": "12.00", "generation": "Gen 5" },
+    { "version": "12.02", "generation": "Gen 5" },
+    { "version": "12.50", "generation": "Gen 5" },
+    { "version": "12.52", "generation": "Gen 5" },
+    { "version": "13.00", "generation": "Gen 5" },
+    { "version": "13.02", "generation": "Gen 5" },
+    { "version": "13.50", "generation": "Gen 5" },
+    { "version": "14.00", "generation": "Gen 5" },
+    { "version": "14.02", "generation": "Gen 5" }
+  ]
+}
