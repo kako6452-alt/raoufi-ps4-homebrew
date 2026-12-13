@@ -18,8 +18,9 @@ Developed by **Afghanistan Boy**.
 | Part | Status |
 |---|---|
 | Portable core (i18n, catalog, navigation) | **Tested on host — 79 checks, 0 failures** |
+| Userland modules (config, FTP, sysinfo, appmgr) | **Tested on host — 56 checks, 0 failures**, including a live FTP `STOR`→disk→`RETR` round-trip |
 | SDL layer (render/input/main) | **Syntax-checked** against stubs; **not** compiled against real SDL2 here |
-| `.pkg` | **Not built** — the OpenOrbis toolchain is not available in the authoring environment |
+| `.pkg` | **Not built** — the OpenOrbis toolchain is not available in the authoring environment (build it with `scripts/docker-build.sh`) |
 
 The `.pkg` has **not** been built or verified, so this app is **not yet confirmed
 installable**. Build it with the steps below on a machine with the toolchain. No
@@ -36,6 +37,25 @@ Run the host tests yourself: `bash scripts/run_tests.sh`.
 - Homebrew library with category filter + search; payload **information** directory
 - GoldHEN info page linking to the official project
 - Settings: accent color, reduce-motion, reset
+
+### Userland modules (new) — modular, run alongside an existing HEN
+
+- **FTP server** (`source/net/ftp.c`) — standard POSIX-socket file server
+  (USER/PASS, PWD/CWD/CDUP, PASV, LIST, RETR, STOR, DELE, MKD, RMD, SIZE, QUIT),
+  write access bounded to its root with `..`-escape rejection. Toggle from the
+  Tools tab (shows ON + port). Not a security component — just networking.
+- **System info** (`source/sysinfo.c`) — app version, build date, CPU cores,
+  shown in the System tab. Userland facts only.
+- **Persistent config** (`source/config.c`) — settings saved to
+  `/data/raoufi.cfg` and reloaded on launch (accent, reduce-motion, firmware
+  selection, FTP enabled/port).
+- **Application management** (`source/appmgr.c`) — launchable-title list with
+  title-id validation; launch via the documented system-service API (guarded,
+  links `-lSceSystemService`). Launches installed titles only; enables nothing.
+
+These are independent userland components — they do **not** patch the kernel,
+disable signature/sandbox checks, inject into other processes, or load kernel
+payloads. They assume a console that is already homebrew-enabled.
 
 ## Prerequisites
 
@@ -102,8 +122,10 @@ just install the package like any homebrew:
 ```
 ps4-app/
   source/core/     portable, host-tested  (i18n, catalog, app_state)
-  source/          SDL layer               (main, render, input)
-  include/         headers
+  source/          SDL layer + modules     (main, render, input,
+                                            config, sysinfo, appmgr)
+  source/net/      FTP server              (ftp.c)
+  include/         headers (core/, net/, config/sysinfo/appmgr)
   assets/fonts/    DejaVu (English/Latin)
   sce_sys/         icon0.png, pic1.png (param.sfo via `make sfo`)
   scripts/         build.sh, run_tests.sh

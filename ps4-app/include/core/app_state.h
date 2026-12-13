@@ -29,6 +29,8 @@ typedef struct {
   Category category;     /* library filter */
   int      firmware_sel; /* index into catalog firmware list */
   char     search[64];
+  int      ftp_running;  /* 1 when the FTP server is active (set by runtime) */
+  int      ftp_port;     /* active FTP port, for display */
 } AppState;
 
 void app_state_init(AppState *s);

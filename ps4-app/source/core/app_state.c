@@ -24,7 +24,7 @@ static int focus_count_for(const AppState *s) {
     case TAB_FIRMWARE: return catalog_fw_count();
     case TAB_LIBRARY:  return app_state_visible_apps(s, NULL, 0);
     case TAB_PAYLOADS: return catalog_payload_count();
-    case TAB_TOOLS:    return 3;
+    case TAB_TOOLS:    return 1;  /* FTP server toggle (tool list below is info) */
     case TAB_SETTINGS: return 3;  /* accent / motion / reset (English only) */
     case TAB_SYSTEM:   return 1;
     default:           return 1;

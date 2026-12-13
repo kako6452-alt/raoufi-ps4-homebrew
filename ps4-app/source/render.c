@@ -3,6 +3,7 @@
 #include "render.h"
 #include "core/i18n.h"
 #include "core/catalog.h"
+#include "sysinfo.h"
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
 #include <stdio.h>
@@ -218,9 +219,15 @@ static void content_tools(const AppState *s) {
   int y = TOPBAR_H + PAD;
   text(g_big, i18n(S_TAB_TOOLS, s->lang), SCREEN_W / 2, y, TEXT, 1);
   text(g_reg, i18n(S_TOOLS_INTRO, s->lang), PAD, y + 64, MUTED, 0);
+  char buf[128];
+  if (s->ftp_running)
+    snprintf(buf, sizeof(buf), "FTP server: ON  (port %d)  -  Cross to stop", s->ftp_port);
+  else
+    snprintf(buf, sizeof(buf), "FTP server: OFF  -  Cross to start");
+  row(s, 0, y + 130, buf, "Transfer files to/from the console over your network");
   const char *tools[3] = { "RetroArch", "PS4 Xplore", "Apollo Save Tool" };
-  int ry = y + 130;
-  for (int i = 0; i < 3; i++) { row(s, i, ry, tools[i], NULL); ry += 96; }
+  int ry = y + 250;
+  for (int i = 0; i < 3; i++) { text(g_reg, tools[i], PAD + 24, ry, MUTED, 0); ry += 56; }
 }
 
 static void content_settings(const AppState *s) {
@@ -239,10 +246,19 @@ static void content_settings(const AppState *s) {
 static void content_system(const AppState *s) {
   int y = TOPBAR_H + PAD;
   text(g_big, i18n(S_SYS_TITLE, s->lang), SCREEN_W / 2, y, TEXT, 1);
+  SysInfo si; sysinfo_collect(&si);
   const FwEntry *f = catalog_fw(s->firmware_sel);
   char buf[160];
   snprintf(buf, sizeof(buf), "%s: %s", i18n(S_SYS_FW, s->lang), f ? f->version : "-");
-  row(s, 0, y + 90, buf, i18n(S_DISCLAIMER, s->lang));
+  row(s, 0, y + 90, buf, NULL);
+  int ry = y + 196;
+  snprintf(buf, sizeof(buf), "%s: %s", i18n(S_SYS_APP, s->lang), si.app_version);
+  text(g_reg, buf, PAD + 24, ry, TEXT, 0); ry += 56;
+  snprintf(buf, sizeof(buf), "Build: %s", si.build_date);
+  text(g_reg, buf, PAD + 24, ry, TEXT, 0); ry += 56;
+  snprintf(buf, sizeof(buf), "CPU cores: %d", si.cpu_cores);
+  text(g_reg, buf, PAD + 24, ry, TEXT, 0); ry += 70;
+  text(g_small, i18n(S_DISCLAIMER, s->lang), PAD, ry, MUTED, 0);
 }
 
 void render_frame(const AppState *s) {

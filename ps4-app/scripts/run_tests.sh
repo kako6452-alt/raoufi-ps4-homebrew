@@ -11,6 +11,13 @@ cc -I include -std=c11 -Wall -Wextra \
 /tmp/raoufi_test_core
 
 echo
+echo ">> Module tests (config, appmgr, sysinfo, FTP round-trip)"
+cc -I include -std=c11 -Wall -Wextra \
+   source/config.c source/appmgr.c source/sysinfo.c source/net/ftp.c \
+   tests/test_modules.c -o /tmp/raoufi_test_modules -lpthread
+/tmp/raoufi_test_modules
+
+echo
 echo ">> SDL layer syntax check (against host stubs, not real SDL)"
 cc -fsyntax-only -std=c11 -Wall -Wextra -I include -I tests/stubs \
    source/main.c source/render.c source/input.c
