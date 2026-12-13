@@ -44,7 +44,7 @@ jobs:
             $P sfo_setentry $S VERSION    --type utf8 --maxsize 8   --value "01.00"
             $P sfo_setentry $S FORMAT     --type utf8 --maxsize 4   --value "obs"
             $P sfo_setentry $S IRO_TAG    --type integer --value 2
-            $P sfo_setentry $S SYSTEM_VER --type integer --value 0
+            $P sfo_setentry $S CONTENT_VER --type utf8 --maxsize 8  --value "01.00"
             $P sfo_listentries $S || true
           '
 
