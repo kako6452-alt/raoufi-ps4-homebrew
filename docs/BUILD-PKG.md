@@ -1,7 +1,26 @@
-# Building the real RAOUFI PS4 `.pkg` with PacBrew (Docker)
+# Getting the real RAOUFI PS4 `.pkg`
+
+## Easiest: download the prebuilt package (no tools needed)
+
+The repo builds the `.pkg` in GitHub Actions (real OpenOrbis/PacBrew toolchain)
+and publishes it as a Release:
+
+- **Download:** https://github.com/kako6452-alt/raoufi-ps4-homebrew/releases/tag/ps4-pkg
+  (`IV0000-RAOU00001_00-RAOUFIHOMEBREW01.pkg`, plus a `.sha256`).
+
+To rebuild after code changes: GitHub → **Actions → Build RAOUFI PS4 PKG → Run
+workflow**. When it finishes, the `ps4-pkg` release is replaced with the new
+package. The workflow is `.github/workflows/build-pkg.yml`.
+
+> Built and packaged by the toolchain, but **not tested on real PS4 hardware by
+> the automated builder** — install and confirm on your console.
+
+---
+
+## Alternative: build locally with PacBrew (Docker)
 
 The `.pkg` cannot be built inside Claude's environment (no PS4 toolchain, no
-container runtime, registries blocked). Build it on your own machine — the
+container runtime, registries blocked). To build it on your own machine, the
 easiest path is the **PacBrew** Docker image, which bundles the OpenOrbis
 toolchain and PS4 portlibs.
 
