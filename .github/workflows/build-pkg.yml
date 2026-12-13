@@ -8,24 +8,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Pull PacBrew toolchain image
         run: docker pull xfangfang/pacbrew:latest
-
-      - name: Discover toolchain layout (default entrypoint)
+      - name: Discover packaging tool + SDL deps
         run: |
           docker run --rm -v "$PWD/ps4-app":/src xfangfang/pacbrew:latest '
-            echo "OO_PS4_TOOLCHAIN=[$OO_PS4_TOOLCHAIN]";
-            echo "PATH=$PATH";
-            echo "--- tools ---";
-            for t in clang ld.lld create-fself create-gp4 PkgTool.Core openorbis-cmake make; do printf "%s: " "$t"; command -v "$t" || echo missing; done;
-            echo "--- find toolchain markers ---";
-            find / -name link.x 2>/dev/null | head;
-            find / -name crt1.o 2>/dev/null | head;
-            echo "--- SDL2 / ttf / freetype libs ---";
-            find / -name "libSDL2*.a" -o -name "libSDL2*.so" 2>/dev/null | head;
-            find / -iname "libSDL2_ttf*" 2>/dev/null | head;
-            find / -iname "libfreetype*" 2>/dev/null | head;
-            echo "--- SDL2 headers ---";
-            find / -name SDL.h 2>/dev/null | head;
+            echo "--- any pkg/sfo tools ---";
+            find / \( -iname "*PkgTool*" -o -iname "orbis-pub*" -o -iname "*create-pkg*" -o -iname "*make_fself*" \) 2>/dev/null | head;
+            echo "--- dotnet? ---"; command -v dotnet || echo "no dotnet";
+            echo "--- openorbis-cmake pkg machinery ---";
+            grep -rilE "pkg_build|create-gp4|param.sfo|create-fself" /opt/pacbrew/ps4/openorbis/usr 2>/dev/null | head;
+            echo "--- cmake toolchain/pkg files ---";
+            find /opt/pacbrew -iname "*.cmake" 2>/dev/null | grep -iE "orbis|pkg|toolchain" | head;
+            echo "--- usr/lib closure (png/z/bz2/ttf/freetype) ---";
+            ls /opt/pacbrew/ps4/openorbis/usr/lib | grep -iE "png|libz|bz2|ttf|freetype|SDL2\b" | head -30;
+            echo "--- SceNet / ScePosix stubs ---";
+            ls /opt/pacbrew/ps4/openorbis/lib | grep -iE "SceNet|ScePosix|SceSystemService|kernel|SceLibcInternal" | head -30;
           '
