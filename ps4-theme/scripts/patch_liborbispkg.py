@@ -18,3 +18,6 @@ patch('LibOrbisPkg/PKG/PkgBuilder.cs',
 patch('LibOrbisPkg/GP4/Gp4Project.cs',
       '|| proj.volume.Type == VolumeType.pkg_ps4_ac_nodata))',
       '|| proj.volume.Type == VolumeType.pkg_ps4_ac_nodata\n        || proj.volume.Type == VolumeType.pkg_ps4_theme))')
+# 4. Retarget the .NET Core projects from the retired netcoreapp3.0 to net8.0 so they build on current SDKs.
+for proj in ('LibOrbisPkg.Core/LibOrbisPkg.Core.csproj', 'PkgTool.Core/PkgTool.Core.csproj'):
+    patch(proj, '<TargetFramework>netcoreapp3.0</TargetFramework>', '<TargetFramework>net8.0</TargetFramework>')

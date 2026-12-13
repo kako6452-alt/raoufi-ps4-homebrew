@@ -36,8 +36,7 @@ jobs:
           git clone --quiet https://github.com/maxton/LibOrbisPkg "$RUNNER_TEMP/lop"
           git -C "$RUNNER_TEMP/lop" checkout --quiet "$LIBORBISPKG_COMMIT"
           python3 ps4-theme/scripts/patch_liborbispkg.py "$RUNNER_TEMP/lop"
-          dotnet publish "$RUNNER_TEMP/lop/PkgTool.Core/PkgTool.Core.csproj" -c Release \
-            -p:TargetFramework=net8.0 -o "$RUNNER_TEMP/pkgtool" --nologo -v q
+          dotnet publish "$RUNNER_TEMP/lop/PkgTool.Core/PkgTool.Core.csproj" -c Release -o "$RUNNER_TEMP/pkgtool" --nologo -v q
           echo "PKGTOOL=dotnet $RUNNER_TEMP/pkgtool/PkgTool.Core.dll" >> "$GITHUB_ENV"
 
       - name: Create param.sfo (system software theme)
