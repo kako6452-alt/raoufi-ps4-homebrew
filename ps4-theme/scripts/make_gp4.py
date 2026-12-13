@@ -1,7 +1,7 @@
 """Writes theme.gp4.
-Volume type note: LibOrbisPkg's builder writes pkg_ps4_theme exactly like pkg_ps4_ac_data
-(content type AC, same flags) but its validator refuses the theme label, so we use ac_data.
-param.sfo CATEGORY=ac + IRO_TAG=2 is what marks the package as a system theme.
+Uses volume type pkg_ps4_theme. Needs PkgTool built from LibOrbisPkg with
+scripts/patch_liborbispkg.py applied (upstream refuses the theme type and never
+writes the PKG header iro_tag, so the PS4 installs the package as a plain add-on).
 Writes theme.gp4 listing every file in Image0 (run from ps4-theme/)."""
 import os, sys
 CID=sys.argv[1]; root='Image0'
@@ -21,10 +21,10 @@ def tree(prefix,ind):
 x=f'''<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <psproject fmt="gp4" version="1000">
   <volume>
-    <volume_type>pkg_ps4_ac_data</volume_type>
+    <volume_type>pkg_ps4_theme</volume_type>
     <volume_id>PS4VOLUME</volume_id>
     <volume_ts>2026-12-13 00:00:00</volume_ts>
-    <package content_id="{CID}" passcode="00000000000000000000000000000000" entitlement_key="00000000000000000000000000000000"/>
+    <package content_id="{CID}" passcode="00000000000000000000000000000000"/>
   </volume>
   <files img_no="0">
 ''' + ''.join(f'    <file targ_path="{p}" orig_path="Image0/{p}"/>\n' for p in sorted(files)) + '''  </files>

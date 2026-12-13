@@ -14,6 +14,7 @@ env:
   TITLE_ID: CUSA90420
   TITLE: Liquid Glass
   PROVIDER: Afghanistan Boy
+  LIBORBISPKG_COMMIT: 643477263b2644e0803e0f58b8726ea4e3f3b7d4
 
 jobs:
   build:
@@ -26,42 +27,57 @@ jobs:
           pip install --quiet pillow
           cd ps4-theme && python3 validate_theme.py Image0
 
-      - name: Pull PacBrew toolchain image (has PkgTool.Core)
-        run: docker pull xfangfang/pacbrew:latest
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build patched PkgTool (System Software theme support)
+        run: |
+          git clone --quiet https://github.com/maxton/LibOrbisPkg "$RUNNER_TEMP/lop"
+          git -C "$RUNNER_TEMP/lop" checkout --quiet "$LIBORBISPKG_COMMIT"
+          python3 ps4-theme/scripts/patch_liborbispkg.py "$RUNNER_TEMP/lop"
+          dotnet publish "$RUNNER_TEMP/lop/PkgTool.Core/PkgTool.Core.csproj" -c Release \
+            -p:TargetFramework=net8.0 -o "$RUNNER_TEMP/pkgtool" --nologo -v q
+          echo "PKGTOOL=dotnet $RUNNER_TEMP/pkgtool/PkgTool.Core.dll" >> "$GITHUB_ENV"
 
       - name: Create param.sfo (system software theme)
         run: |
-          docker run --rm -v "$PWD/ps4-theme":/src -e CONTENT_ID -e TITLE_ID -e TITLE -e PROVIDER xfangfang/pacbrew:latest '
-            set -e
-            P="$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core"
-            S=/src/Image0/sce_sys/param.sfo
-            $P sfo_new $S
-            $P sfo_setentry $S CATEGORY   --type utf8 --maxsize 4   --value "ac"
-            $P sfo_setentry $S CONTENT_ID --type utf8 --maxsize 48  --value "$CONTENT_ID"
-            $P sfo_setentry $S TITLE_ID   --type utf8 --maxsize 12  --value "$TITLE_ID"
-            $P sfo_setentry $S TITLE      --type utf8 --maxsize 128 --value "$TITLE"
-            $P sfo_setentry $S PROVIDER   --type utf8 --maxsize 128 --value "$PROVIDER"
-            $P sfo_setentry $S VERSION    --type utf8 --maxsize 8   --value "01.00"
-            $P sfo_setentry $S FORMAT     --type utf8 --maxsize 4   --value "obs"
-            $P sfo_setentry $S IRO_TAG    --type integer --value 2
-            $P sfo_setentry $S CONTENT_VER --type utf8 --maxsize 8  --value "01.00"
-            $P sfo_listentries $S || true
-          '
+          S=ps4-theme/Image0/sce_sys/param.sfo
+          $PKGTOOL sfo_new $S
+          $PKGTOOL sfo_setentry $S CATEGORY    --type utf8 --maxsize 4   --value "ac"
+          $PKGTOOL sfo_setentry $S CONTENT_ID  --type utf8 --maxsize 48  --value "$CONTENT_ID"
+          $PKGTOOL sfo_setentry $S TITLE_ID    --type utf8 --maxsize 12  --value "$TITLE_ID"
+          $PKGTOOL sfo_setentry $S TITLE       --type utf8 --maxsize 128 --value "$TITLE"
+          $PKGTOOL sfo_setentry $S PROVIDER    --type utf8 --maxsize 128 --value "$PROVIDER"
+          $PKGTOOL sfo_setentry $S VERSION     --type utf8 --maxsize 8   --value "01.00"
+          $PKGTOOL sfo_setentry $S CONTENT_VER --type utf8 --maxsize 8   --value "01.00"
+          $PKGTOOL sfo_setentry $S FORMAT      --type utf8 --maxsize 4   --value "obs"
+          $PKGTOOL sfo_setentry $S IRO_TAG     --type integer --value 2
+          $PKGTOOL sfo_listentries $S
 
       - name: Generate theme.gp4
         run: cd ps4-theme && python3 scripts/make_gp4.py "$CONTENT_ID" && cat theme.gp4
 
       - name: Build theme PKG
         run: |
-          docker run --rm -v "$PWD/ps4-theme":/src xfangfang/pacbrew:latest '
-            set -e
-            cd /src
-            P="$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core"
-            $P pkg_build theme.gp4 .
-            ls -la *.pkg
-            $P pkg_listentries *.pkg || true
-            $P pkg_validate *.pkg || true
-          '
+          cd ps4-theme
+          $PKGTOOL pkg_build theme.gp4 .
+          ls -la *.pkg
+          $PKGTOOL pkg_validate *.pkg
+
+      - name: Verify PKG header marks a System Software theme
+        run: |
+          cd ps4-theme
+          python3 - <<'PY'
+          import glob, struct
+          f = glob.glob('*.pkg')[0]; h = open(f, 'rb').read(0x100)
+          ct, iro = struct.unpack('>I', h[0x74:0x78])[0], struct.unpack('>I', h[0x98:0x9C])[0]
+          print(f'{f}: content_type=0x{ct:X} iro_tag={iro}')
+          assert h[:4] == b'\x7fCNT', 'not a PKG'
+          assert ct == 0x1B, 'content type must be AC (0x1B)'
+          assert iro == 2, 'iro_tag must be 2 (System Software theme)'
+          print('OK: header is a System Software theme')
+          PY
 
       - name: Upload PKG artifact
         if: always()
@@ -80,5 +96,5 @@ jobs:
           sha256sum "$PKG" | tee "$PKG.sha256"
           gh release delete ps4-theme -y --cleanup-tag 2>/dev/null || true
           gh release create ps4-theme "$PKG" "$PKG.sha256" --target "$GITHUB_SHA" \
-            -t "Liquid Glass PS4 Theme — installable PKG" \
-            -n "Liquid Glass system theme for PS4 (static, no custom sounds yet). Developed by Afghanistan Boy. Install on a GoldHEN PS4 via Debug Settings > Package Installer, then Settings > Themes. Not yet tested on hardware."
+            -t "Liquid Glass PS4 Theme — installable PKG (v2, theme header)" \
+            -n "Liquid Glass system theme for PS4 (static, no custom sounds yet). Developed by Afghanistan Boy. v2: PKG header now marks it as a System Software theme (iro_tag=2). Install via GoldHEN Package Installer, then Settings > Themes."
