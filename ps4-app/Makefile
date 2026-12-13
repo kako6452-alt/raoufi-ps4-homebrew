@@ -31,13 +31,15 @@ CDIR      := $(OO_PS4_TOOLCHAIN)
 # on the make command line if yours differs: make PKGTOOL=/path/PkgTool.Core ...
 PKGTOOL   ?= $(CDIR)/bin/PkgTool.Core
 
-# Portlib headers (SDL2, SDL2_ttf, FreeType) live under usr/include; base libc
-# headers under include. Both are added.
-CFLAGS    := -cc1 -triple x86_64-scei-ps4-elf -munwind-tables -std=c11 \
-             -fcolor-diagnostics \
-             -I$(CDIR)/include -I$(CDIR)/include/c++/v1 \
+# Compiler flags mirror the OpenOrbis/PacBrew cmake toolchain (cmake/ps4.cmake):
+# clang DRIVER with the FreeBSD target + BSD visibility + the sysroot includes.
+# Portlib headers (SDL2, SDL2_ttf, FreeType) live under usr/include.
+CFLAGS    := -target x86_64-pc-freebsd12-elf \
+             -D__PS4__ -D__OPENORBIS__ -D__ORBIS__ -DPS4 -D__BSD_VISIBLE -D_BSD_SOURCE \
+             -fPIC -funwind-tables -std=c11 -O2 -fcolor-diagnostics \
+             -isysroot $(CDIR) -isystem $(CDIR)/include \
              -I$(CDIR)/usr/include -I$(CDIR)/usr/include/SDL2 \
-             -Iinclude -O2 -DRAOUFI_PS4 -DRAOUFI_VERSION='"1.00"'
+             -Iinclude -DRAOUFI_PS4 -DRAOUFI_VERSION='"1.00"'
 
 # Portlib static libs live under usr/lib; crt + Sce stubs under lib.
 LINK_FLAGS := -m elf_x86_64 -pie --script $(CDIR)/link.x \
@@ -66,7 +68,7 @@ PKG      := $(CONTENT_ID).pkg
 all: $(EBOOT)
 
 %.o: %.c
-	$(CC) $(CFLAGS) -emit-obj $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 $(OUT_OELF): $(OBJS)
 	$(LD) $(LINK_FLAGS) -o $(OUT_OELF) $(OBJS) $(LIBS)

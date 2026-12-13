@@ -10,13 +10,23 @@ jobs:
       - uses: actions/checkout@v4
       - name: Pull PacBrew toolchain image
         run: docker pull xfangfang/pacbrew:latest
-      - name: Read ps4.cmake + SDL_endian guard
+      - name: Build eboot + pkg
+        id: build
+        continue-on-error: true
         run: |
-          docker run --rm xfangfang/pacbrew:latest '
-            echo "=== ps4.cmake ===";
-            cat /opt/pacbrew/ps4/openorbis/cmake/ps4.cmake 2>/dev/null;
-            echo "=== any pkg/self cmake helpers ===";
-            find /opt/pacbrew/ps4/openorbis/cmake -type f 2>/dev/null;
-            echo "=== SDL_endian.h lines 55-80 ===";
-            sed -n "55,80p" /opt/pacbrew/ps4/openorbis/usr/include/SDL2/SDL_endian.h;
+          docker run --rm -v "$PWD/ps4-app":/src xfangfang/pacbrew:latest '
+            set -e
+            cd /src
+            P="$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core"
+            echo "=== make sfo ===" ; make PKGTOOL="$P" sfo
+            echo "=== make (eboot) ===" ; make
+            echo "=== make pkg ===" ; make PKGTOOL="$P" pkg
+            echo "=== RESULT ===" ; ls -la *.pkg eboot.bin sce_sys/param.sfo
           '
+      - name: Upload PKG artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raoufi-ps4-pkg
+          path: ps4-app/*.pkg
+          if-no-files-found: warn
