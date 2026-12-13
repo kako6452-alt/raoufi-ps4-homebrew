@@ -18,8 +18,8 @@ OO_PS4_TOOLCHAIN ?= $(error Set OO_PS4_TOOLCHAIN to your OpenOrbis toolchain roo
 
 # ---- Package identity ----
 TITLE      := RAOUFI PS4 HOMEBREW
-TITLE_ID   := RAOU00001
-CONTENT_ID := IV0000-$(TITLE_ID)_00-RAOUFIHOMEBREW01
+TITLE_ID   := RAOU00002
+CONTENT_ID := IV0000-$(TITLE_ID)_00-RAOUFIHOMEBREW02
 VERSION    := 01.00
 
 # ---- Tooling ----

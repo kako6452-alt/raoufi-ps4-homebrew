@@ -7,7 +7,7 @@
     <volume_type>pkg_ps4_app</volume_type>
     <volume_id>PS4VOLUME</volume_id>
     <volume_ts>2026-12-12 00:00:00</volume_ts>
-    <package content_id="IV0000-RAOU00001_00-RAOUFIHOMEBREW01"
+    <package content_id="IV0000-RAOU00002_00-RAOUFIHOMEBREW02"
              passcode="00000000000000000000000000000000"
              storage_type="digital50" app_type="full"/>
   </volume>
