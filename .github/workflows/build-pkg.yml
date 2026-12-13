@@ -10,23 +10,16 @@ jobs:
       - uses: actions/checkout@v4
       - name: Pull PacBrew toolchain image
         run: docker pull xfangfang/pacbrew:latest
-      - name: Build eboot + pkg
-        id: build
-        continue-on-error: true
+      - name: SDL2 link deps
         run: |
-          docker run --rm -v "$PWD/ps4-app":/src xfangfang/pacbrew:latest '
-            set -e
-            cd /src
-            P="$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core"
-            echo "=== make sfo ===" ; make PKGTOOL="$P" sfo
-            echo "=== make (eboot) ===" ; make
-            echo "=== make pkg ===" ; make PKGTOOL="$P" pkg
-            echo "=== RESULT ===" ; ls -la *.pkg eboot.bin sce_sys/param.sfo
+          docker run --rm xfangfang/pacbrew:latest '
+            echo "=== SDL2 INTERFACE_LINK_LIBRARIES ===";
+            grep -iE "INTERFACE_LINK_LIBRARIES|SDL2_LIBRARIES|LINK_LIBRARIES" /opt/pacbrew/ps4/openorbis/usr/lib/cmake/SDL2/*.cmake;
+            echo "=== sdl2-config / .pc ===";
+            cat /opt/pacbrew/ps4/openorbis/usr/bin/sdl2-config 2>/dev/null | grep -iE "libs|Libs" | head;
+            cat /opt/pacbrew/ps4/openorbis/usr/lib/pkgconfig/sdl2.pc 2>/dev/null;
+            echo "=== candidate libs (gl/egl/piglet/gnm/samplerate/vorbis/ogg) ===";
+            ls /opt/pacbrew/ps4/openorbis/usr/lib | grep -iE "samplerate|GL|EGL|piglet|gnm|vorbis|ogg|mpg|modplug|opus|webp|jpeg|png|freetype" ;
+            echo "=== Sce graphics stubs in lib ===";
+            ls /opt/pacbrew/ps4/openorbis/lib | grep -iE "Gnm|Piglet|Video|Audio|Gl|Shellcore|CommonDialog|Ime";
           '
-      - name: Upload PKG artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: raoufi-ps4-pkg
-          path: ps4-app/*.pkg
-          if-no-files-found: warn
