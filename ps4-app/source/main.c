@@ -89,6 +89,12 @@ int main(int argc, char **argv) {
   config_init(&g_cfg);
   config_load(&g_cfg, config_default_path());   /* ok if absent -> defaults */
 
+#if defined(RAOUFI_PS4)
+  /* OpenOrbis apps must hide the boot splash for their own window to appear. */
+  extern int sceSystemServiceHideSplashScreen(void);
+  sceSystemServiceHideSplashScreen();
+#endif
+
   if (render_init() != 0) return 1;
   input_open();
 
@@ -106,7 +112,9 @@ int main(int argc, char **argv) {
   );
   int port = config_get_int(&g_cfg, "ftp_port", 2121);
   g_ftp = ftp_create(root, port, NULL, NULL);
-  if (g_ftp && config_get_bool(&g_cfg, "ftp_enabled", 1) && ftp_start(g_ftp) == 0) {
+  /* Default OFF so nothing network-related runs at first launch; user starts it
+   * from the Tools tab. (Once started, the choice persists in the config.) */
+  if (g_ftp && config_get_bool(&g_cfg, "ftp_enabled", 0) && ftp_start(g_ftp) == 0) {
     state.ftp_running = 1;
     state.ftp_port = ftp_port(g_ftp);
   }

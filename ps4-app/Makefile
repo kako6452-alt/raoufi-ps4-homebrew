@@ -91,6 +91,8 @@ sfo:
 	$(PKGTOOL) sfo_setentry sce_sys/param.sfo APP_VER --type utf8 --maxsize 8 --value "$(VERSION)"
 	$(PKGTOOL) sfo_setentry sce_sys/param.sfo CATEGORY --type utf8 --maxsize 4 --value "gd"
 	$(PKGTOOL) sfo_setentry sce_sys/param.sfo SYSTEM_VER --type integer --value 0
+	$(PKGTOOL) sfo_setentry sce_sys/param.sfo ATTRIBUTE --type integer --value 0
+	$(PKGTOOL) sfo_setentry sce_sys/param.sfo DOWNLOAD_DATA_SIZE --type integer --value 0
 
 clean:
 	rm -f $(OBJS) $(OUT_ELF) $(OUT_OELF) $(EBOOT) $(PKG)
