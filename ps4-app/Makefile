@@ -48,11 +48,14 @@ LINK_FLAGS := -m elf_x86_64 -pie --script $(CDIR)/link.x \
 
 # Libraries. SDL2_ttf before its deps (FreeType/png/z/bz2) for static linking.
 # Networking (FTP) uses SceNet; POSIX sockets/threads come from the libc layer.
+# SDL2's own deps (from sdl2.pc): ScePigletv2VSH (GLES), samplerate, SceSysUtil,
+# pthread, m. SDL2_ttf precedes freetype/png/z/bz2.
 LIBS := -lSDL2_ttf -lSDL2 -lfreetype -lpng16 -lz -lbz2 \
+        -lScePigletv2VSH -lsamplerate \
         -lSceNet -lSceNetCtl \
-        -lSceVideoOut -lScePad -lSceAudioOut -lSceUserService \
-        -lSceSystemService -lSceSysmodule \
-        -lkernel -lSceLibcInternal -lc
+        -lSceVideoOut -lScePad -lSceAudioOut \
+        -lSceUserService -lSceSystemService -lSceSysUtil -lSceSysmodule \
+        -lpthread -lm -lkernel -lSceLibcInternal -lc
 
 # ---- Sources ----
 SRCS := source/main.c source/render.c source/input.c \
