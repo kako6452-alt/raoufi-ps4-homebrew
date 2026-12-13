@@ -12,39 +12,20 @@ jobs:
       - name: Pull PacBrew toolchain image
         run: docker pull xfangfang/pacbrew:latest
 
-      - name: Diagnostics (toolchain + portlibs)
+      - name: Discover toolchain layout (default entrypoint)
         run: |
-          docker run --rm -v "$PWD/ps4-app":/src -w /src --entrypoint bash \
-            xfangfang/pacbrew:latest -lc '
-              echo "OO_PS4_TOOLCHAIN=$OO_PS4_TOOLCHAIN";
-              echo "--- toolchain lib (SDL/ttf/freetype/net) ---";
-              ls "$OO_PS4_TOOLCHAIN"/lib 2>/dev/null | grep -i -E "SDL2|ttf|freetype|png|SceNet|ScePosix" || echo "(none matched in $OO_PS4_TOOLCHAIN/lib)";
-              echo "--- toolchain bin ---";
-              ls "$OO_PS4_TOOLCHAIN"/bin 2>/dev/null | grep -i -E "create|pkg|sfo" || true;
-              echo "--- tools on PATH ---";
-              for t in clang ld.lld create-fself create-gp4 PkgTool.Core openorbis-cmake; do printf "%s: " "$t"; command -v "$t" || echo missing; done;
-              clang --version | head -1 || true;
-            '
-
-      - name: Build (sfo + eboot + pkg)
-        id: build
-        continue-on-error: true
-        run: |
-          docker run --rm -v "$PWD/ps4-app":/src -w /src --entrypoint bash \
-            xfangfang/pacbrew:latest -lc '
-              set -x
-              make sfo && make && make pkg
-              echo "BUILD_EXIT=$?"
-              ls -la *.pkg eboot.bin sce_sys/param.sfo 2>/dev/null || true
-            '
-
-      - name: Upload artifacts (pkg + intermediates if any)
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: raoufi-ps4-pkg
-          path: |
-            ps4-app/*.pkg
-            ps4-app/eboot.bin
-            ps4-app/sce_sys/param.sfo
-          if-no-files-found: warn
+          docker run --rm -v "$PWD/ps4-app":/src xfangfang/pacbrew:latest '
+            echo "OO_PS4_TOOLCHAIN=[$OO_PS4_TOOLCHAIN]";
+            echo "PATH=$PATH";
+            echo "--- tools ---";
+            for t in clang ld.lld create-fself create-gp4 PkgTool.Core openorbis-cmake make; do printf "%s: " "$t"; command -v "$t" || echo missing; done;
+            echo "--- find toolchain markers ---";
+            find / -name link.x 2>/dev/null | head;
+            find / -name crt1.o 2>/dev/null | head;
+            echo "--- SDL2 / ttf / freetype libs ---";
+            find / -name "libSDL2*.a" -o -name "libSDL2*.so" 2>/dev/null | head;
+            find / -iname "libSDL2_ttf*" 2>/dev/null | head;
+            find / -iname "libfreetype*" 2>/dev/null | head;
+            echo "--- SDL2 headers ---";
+            find / -name SDL.h 2>/dev/null | head;
+          '
