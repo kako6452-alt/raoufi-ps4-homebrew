@@ -3,6 +3,9 @@ name: Build RAOUFI PS4 PKG
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -11,17 +14,15 @@ jobs:
       - name: Pull PacBrew toolchain image
         run: docker pull xfangfang/pacbrew:latest
       - name: Build eboot + pkg
-        id: build
-        continue-on-error: true
         run: |
           docker run --rm -v "$PWD/ps4-app":/src xfangfang/pacbrew:latest '
             set -e
             cd /src
             P="$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core"
-            echo "=== make sfo ===" ; make PKGTOOL="$P" sfo
-            echo "=== make (eboot) ===" ; make
-            echo "=== make pkg ===" ; make PKGTOOL="$P" pkg
-            echo "=== RESULT ===" ; ls -la *.pkg eboot.bin sce_sys/param.sfo
+            make PKGTOOL="$P" sfo
+            make
+            make PKGTOOL="$P" pkg
+            ls -la *.pkg eboot.bin sce_sys/param.sfo
           '
       - name: Upload PKG artifact
         if: always()
@@ -30,3 +31,15 @@ jobs:
           name: raoufi-ps4-pkg
           path: ps4-app/*.pkg
           if-no-files-found: warn
+      - name: Publish PKG to a GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd ps4-app
+          PKG=$(ls *.pkg | head -1)
+          echo "Publishing $PKG ($(stat -c %s "$PKG") bytes)"
+          sha256sum "$PKG" > "$PKG.sha256"
+          gh release delete ps4-pkg -y --cleanup-tag 2>/dev/null || true
+          gh release create ps4-pkg "$PKG" "$PKG.sha256" \
+            -t "RAOUFI PS4 HOMEBREW — installable PKG" \
+            -n "Automated OpenOrbis/PacBrew build of the RAOUFI PS4 homebrew package (English-only; FTP, system info, config, app launch). Install on a homebrew-enabled PS4 (GoldHEN) via your package installer. Not tested on hardware by the builder."
