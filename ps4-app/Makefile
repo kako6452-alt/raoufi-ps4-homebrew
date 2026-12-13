@@ -66,7 +66,7 @@ PKG      := $(CONTENT_ID).pkg
 all: $(EBOOT)
 
 %.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) -emit-obj $< -o $@
 
 $(OUT_OELF): $(OBJS)
 	$(LD) $(LINK_FLAGS) -o $(OUT_OELF) $(OBJS) $(LIBS)
