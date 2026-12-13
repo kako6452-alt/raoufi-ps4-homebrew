@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<theme>
+  <format-version>4.0</format-version>
+  <!-- 0 = Blue (system default). Closest built-in tint to the Glass Blue palette. -->
+  <themecolor>0</themecolor>
+  <label>liquid-glass-os</label>
+  <fontcolor>#FFFFFFFF</fontcolor>
+  <fontshadowcolor>#80050A1E</fontshadowcolor>
+  <focuscolor>#FF4DA3FF</focuscolor>
+  <!-- Dimmers are drawn live by the PS4: these ARE the real frosted glass layers. -->
+  <homescreen-dimmer>#2EFFFFFF</homescreen-dimmer>
+  <functionscreen-dimmer>#14FFFFFF</functionscreen-dimmer>
+  <titlename-dimmer>#4D0A1430</titlename-dimmer>
+  <!-- Set to True ONLY after sound/bgm_home.at9 exists (see BUILD.md step 2). -->
+  <homebgm-enable>False</homebgm-enable>
+</theme>
