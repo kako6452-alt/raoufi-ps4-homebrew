@@ -38,7 +38,8 @@ jobs:
           cd ps4-app
           PKG=$(ls *.pkg | head -1)
           echo "Publishing $PKG ($(stat -c %s "$PKG") bytes)"
-          sha256sum "$PKG" > "$PKG.sha256"
+          sha256sum "$PKG" | tee "$PKG.sha256"
+          echo "PKG_SIZE=$(stat -c %s "$PKG")"
           gh release delete ps4-pkg -y --cleanup-tag 2>/dev/null || true
           gh release create ps4-pkg "$PKG" "$PKG.sha256" \
             -t "RAOUFI PS4 HOMEBREW — installable PKG" \
