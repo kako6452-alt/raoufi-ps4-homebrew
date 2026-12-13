@@ -10,23 +10,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Pull PacBrew toolchain image
         run: docker pull xfangfang/pacbrew:latest
-      - name: Build eboot + pkg
-        id: build
-        continue-on-error: true
+      - name: Inspect toolchain cmake flags + endian.h
         run: |
-          docker run --rm -v "$PWD/ps4-app":/src xfangfang/pacbrew:latest '
-            set -e
-            cd /src
-            P="$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core"
-            echo "=== make sfo ===" ; make PKGTOOL="$P" sfo
-            echo "=== make (eboot) ===" ; make
-            echo "=== make pkg ===" ; make PKGTOOL="$P" pkg
-            echo "=== RESULT ===" ; ls -la *.pkg eboot.bin sce_sys/param.sfo
+          docker run --rm xfangfang/pacbrew:latest '
+            echo "=== find endian.h ===";
+            find /opt/pacbrew -name "endian.h" 2>/dev/null | head;
+            echo "=== openorbis-cmake script ===";
+            cat $(command -v openorbis-cmake) 2>/dev/null | head -40;
+            echo "=== toolchain .cmake files ===";
+            find /opt/pacbrew -iname "*.cmake" 2>/dev/null | grep -iE "toolchain|orbis|ps4" | head;
+            echo "=== grep compile flags in cmake toolchain ===";
+            for f in $(find /opt/pacbrew -iname "*.cmake" 2>/dev/null | grep -iE "toolchain|orbis|ps4"); do echo "### $f"; grep -iE "triple|target|isystem|_FLAGS|include|sysroot|emit|ffreestanding" "$f" | head -30; done
           '
-      - name: Upload PKG artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: raoufi-ps4-pkg
-          path: ps4-app/*.pkg
-          if-no-files-found: warn
