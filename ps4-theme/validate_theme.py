@@ -13,15 +13,16 @@ def img(p,size,mode=None):
     if mode and im.mode!=mode: errs.append(f'{p} mode {im.mode}, expected {mode}')
     ok+=1
 img('texture/background/homescreen.png',(1920,1080),'RGB'); img('texture/background/functionscreen.png',(1920,1080),'RGB')
-img('texture/preview.png',(740,416),'RGB'); img('sce_sys/icon0.png',(512,512)); img('sce_sys/pic1.png',(1920,1080),'RGB')
-for n in FUNC: img(f'texture/function_icon/{n}.png',(128,128),'RGBA'); img(f'texture/function_icon/{n}_glow.png',(152,152),'RGBA')
+img('texture/preview.png',(1920,1080),'RGB'); img('sce_sys/icon0.png',(512,512)); img('sce_sys/pic1.png',(1920,1080),'RGB')
+for n in FUNC: img(f'texture/function_icon/{n}.png',(128,128),'RGBA')
 for f in sorted(os.listdir(os.path.join(root,'texture/content_icon'))): img('texture/content_icon/'+f,(512,512),'RGBA')
 x=os.path.join(root,'theme.xml')
 try:
     t=ET.parse(x).getroot(); g=lambda k:(t.findtext(k) or '').strip()
-    if g('format-version')=='': errs.append('theme.xml: format-version missing')
     if not g('themecolor').isdigit() or not 0<=int(g('themecolor'))<=7: errs.append('theme.xml: themecolor must be 0-7')
-    for k in ['fontcolor','fontshadowcolor','focuscolor','homescreen-dimmer','functionscreen-dimmer','titlename-dimmer']:
+    unknown=[c.tag for c in t if c.tag not in {'themecolor','fontcolor','fontshadowcolor','focuscolor','homebgm-enable'}]
+    if unknown: errs.append(f'theme.xml has undocumented tags: {unknown}')
+    for k in ['fontcolor','fontshadowcolor','focuscolor']:
         if not re.fullmatch(r'#[0-9A-Fa-f]{8}',g(k)): errs.append(f'theme.xml: {k} must be #AARRGGBB')
     bgm=g('homebgm-enable'); has=os.path.isfile(os.path.join(root,'sound/bgm_home.at9'))
     if bgm=='True' and not has: errs.append('homebgm-enable is True but sound/bgm_home.at9 is missing')

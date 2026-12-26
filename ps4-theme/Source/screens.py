@@ -61,15 +61,15 @@ def func_mock(selected='trophy'):
     for i,n in enumerate(order):
         cx=int(xs+i*175)
         if n==selected:
-            ic=Image.open(f'{T}/function_icon/{n}_glow.png').resize((190,190),Image.LANCZOS); im.alpha_composite(ic,(cx-95,420))
+            ic=Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'extra_glow_icons',f'{n}_glow.png')).resize((190,190),Image.LANCZOS); im.alpha_composite(ic,(cx-95,420))
             d.text((cx,640),LABEL[n],font=font('SemiBold',30),fill='white',anchor='mm')
         else:
             ic=Image.open(f'{T}/function_icon/{n}.png').resize((128,128),Image.LANCZOS); im.alpha_composite(ic,(cx-64,451))
     return im
 hm=home_mock(); hm.convert('RGB').save(PREV+'/01_home_screen.png')
 fm=func_mock(); fm.convert('RGB').save(PREV+'/02_function_screen.png')
-# texture/preview.png 740x416 (shown in Settings > Themes before applying)
-hm.convert('RGB').resize((740,416),Image.LANCZOS).save(T+'/preview.png')
+# texture/preview.png 1920x1080 (shown before applying)
+hm.convert('RGB').save(T+'/preview.png')  # 1920x1080 per consolemods wiki
 # sce_sys/pic1.png 1920x1080 store/info art
 p=home.copy(); d=ImageDraw.Draw(p)
 glass_panel(p,(560,330,1360,750),70,alpha=34,blur_r=30)

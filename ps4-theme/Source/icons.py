@@ -84,7 +84,8 @@ if __name__=='__main__':
         for glow in (False,True):
             sz=152 if glow else 128
             a=svg2rgba(func_svg(n,glow),sz,sz)
-            save((np.clip(a,0,1)*255+.5).astype(np.uint8),f"{out}/texture/function_icon/{n}{'_glow' if glow else ''}.png")
+            dest = f"{out}/texture/function_icon/{n}.png" if not glow else os.path.join(os.path.dirname(os.path.abspath(__file__)),'extra_glow_icons',f'{n}_glow.png')
+            save((np.clip(a,0,1)*255+.5).astype(np.uint8),dest)
     for n in CONTENT:
         a=svg2rgba(content_svg(n),512,512); save((a*255+.5).astype(np.uint8),f"{out}/texture/content_icon/{n}.png")
     a=svg2rgba(overlay_svg(),512,512); save((a*255+.5).astype(np.uint8),f"{out}/texture/content_icon/disc_overlay.png")
