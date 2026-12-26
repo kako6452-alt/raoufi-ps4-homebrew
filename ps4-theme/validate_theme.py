@@ -20,7 +20,9 @@ x=os.path.join(root,'theme.xml')
 try:
     t=ET.parse(x).getroot(); g=lambda k:(t.findtext(k) or '').strip()
     if not g('themecolor').isdigit() or not 0<=int(g('themecolor'))<=7: errs.append('theme.xml: themecolor must be 0-7')
-    unknown=[c.tag for c in t if c.tag not in {'themecolor','fontcolor','fontshadowcolor','focuscolor','homebgm-enable'}]
+    if g('format-version')!='4.0': errs.append('theme.xml: format-version must be 4.0')
+    if not g('themecolor'): errs.append('theme.xml: themecolor is required')
+    unknown=[c.tag for c in t if c.tag not in {'format-version','themecolor','fontcolor','fontshadowcolor','focuscolor','homebgm-enable'}]
     if unknown: errs.append(f'theme.xml has undocumented tags: {unknown}')
     for k in ['fontcolor','fontshadowcolor','focuscolor']:
         if not re.fullmatch(r'#[0-9A-Fa-f]{8}',g(k)): errs.append(f'theme.xml: {k} must be #AARRGGBB')

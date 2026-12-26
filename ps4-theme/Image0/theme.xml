@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <theme>
+  <format-version>4.0</format-version>
   <themecolor>0</themecolor>
   <fontcolor>#FFFFFFFF</fontcolor>
   <fontshadowcolor>#80050A1E</fontshadowcolor>

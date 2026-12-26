@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  CONTENT_ID: AB0001-CUSA90420_00-LIQUIDGLASSTHV03
+  CONTENT_ID: AB0001-CUSA90420_00-LIQUIDGLASSTHV04
   TITLE_ID: CUSA90420
   TITLE: Liquid Glass
   PROVIDER: Afghanistan Boy
@@ -95,5 +95,5 @@ jobs:
           sha256sum "$PKG" | tee "$PKG.sha256"
           gh release delete ps4-theme -y --cleanup-tag 2>/dev/null || true
           gh release create ps4-theme "$PKG" "$PKG.sha256" --target "$GITHUB_SHA" \
-            -t "Liquid Glass PS4 Theme — installable PKG (v3)" \
-            -n "Liquid Glass system theme for PS4 (static, no custom sounds yet). Developed by Afghanistan Boy. v3: new Content ID, documented theme.xml only, 1920x1080 preview, PKG header marked as a System Software theme (iro_tag=2). Install via GoldHEN Package Installer, then Settings > Themes."
+            -t "Liquid Glass PS4 Theme — installable PKG (v4)" \
+            -n "Liquid Glass system theme for PS4 (static, no custom sounds yet). Developed by Afghanistan Boy. v4: format-version 4.0 restored (required), new Content ID, documented theme.xml only, 1920x1080 preview, PKG header marked as a System Software theme (iro_tag=2). Install via GoldHEN Package Installer, then Settings > Themes."
